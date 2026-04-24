@@ -1,0 +1,36 @@
+class usuariohotel {
+    String nombre;
+    String id;
+    int edad;
+    String tipoHabitacion;
+    int numHabitacion;
+
+    public usuariohotel(String nombre, String id, int edad, String tipoHabitacion, int numHabitacion){
+        this.nombre = nombre;
+        this.id = id;
+        this.tipoHabitacion = tipoHabitacion;
+        this.numHabitacion = numHabitacion;
+    }
+    public boolean esMayorEdad () {
+        return  edad >= 18;
+    }
+    public  String generarRegistro(){
+        return id.substring(id.length() -4);
+    }
+    public double calcularPago(){
+        double precio = 0;
+        if(tipoHabitacion.equalsIgnoreCase("Sencilla")) precio = 40;
+        else if (tipoHabitacion.equalsIgnoreCase("Doble")) precio = 60;
+        else if (tipoHabitacion.equalsIgnoreCase("Suite")) {
+            if (numHabitacion > 2) numHabitacion = 2;
+            precio = 80;
+        }
+        return precio * numHabitacion;
+    }
+    public void  mostrarDatos() {
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Registro: " + generarRegistro());
+        System.out.println("Mayor de edad: " + esMayorEdad());
+        System.out.println("Total a pagar: " + calcularPago());
+    }
+}
