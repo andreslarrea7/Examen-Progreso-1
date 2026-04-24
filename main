@@ -1,0 +1,33 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== REGISTRO HOTEL ===");
+
+        System.out.print("Nombre: ");
+        String nombre = sc.nextLine();
+
+        System.out.print("ID: ");
+        String id = sc.nextLine();
+
+        System.out.print("Edad: ");
+        int edad = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Tipo de habitación (sencilla/doble/suite): ");
+        String tipo = sc.nextLine();
+
+        System.out.print("Número de habitaciones: ");
+        int num = sc.nextInt();
+
+        usuariohotel u = new usuariohotel(nombre, id, edad, tipo, num);
+
+        System.out.println("\n=== RESULTADO ===");
+        u.mostrarDatos();
+
+        sc.close();
+    }
+}
